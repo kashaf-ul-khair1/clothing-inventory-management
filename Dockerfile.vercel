@@ -1,0 +1,11 @@
+FROM dunglas/frankenphp:latest
+
+RUN install-php-extensions pdo_pgsql
+
+WORKDIR /app/public
+
+COPY . /app/public
+
+ENV SERVER_NAME=:80
+
+EXPOSE 80
