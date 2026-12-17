@@ -32,13 +32,13 @@ function get_pdo(): PDO
     $driver = env_value('DB_DRIVER', 'mysql');
 
     if ($driver === 'pgsql') {
-        $dsn = sprintf(
-            'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
-            env_value('DB_HOST', 'localhost'),
-            env_value('DB_PORT', '5432'),
-            env_value('DB_NAME', 'clothing_inventory'),
-            env_value('DB_SSLMODE', 'require')
-        );
+       $dsn = sprintf(
+    "pgsql:host=%s;port=%s;dbname=%s options='endpoint=ep-calm-glade-bilgkhzc';sslmode=%s",
+    env_value('DB_HOST', 'localhost'),
+    env_value('DB_PORT', '5432'),
+    env_value('DB_NAME', 'clothing_inventory'),
+    env_value('DB_SSLMODE', 'require')
+);
     } else {
         $dsn = sprintf(
             'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
